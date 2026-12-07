@@ -1,0 +1,12 @@
+# cargo-audit configuration for the uutils/coreutils fork.
+#
+# RUSTSEC-2026-0253 (lru 0.16.4, use-after-free in LruCache::pop):
+# Cannot be fixed by updating: lru is pulled in by num-prime 0.7.0, which
+# pins lru to ^0.16.3, and 0.7.0 is the latest num-prime release. The
+# patched lru (>= 0.18.2) is incompatible with that requirement, so no
+# cargo update can reach it until num-prime releases a version that
+# allows lru 0.18. The advisory is also unreachable here: triggering it
+# needs a key type whose Drop can panic during pop(), and num-prime only
+# caches plain integer keys, which have no panicking Drop.
+[advisories]
+ignore = ["RUSTSEC-2026-0253"]
